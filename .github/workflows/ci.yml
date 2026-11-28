@@ -1,0 +1,22 @@
+name: QA pipeline
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Traceability (requirements to cases to tests)
+        run: npm run trace
+      - name: API tests against the build with known defects
+        run: npm test
+      - name: API tests against the fixed build (known-bug markers become real assertions)
+        run: npm run test:fixed

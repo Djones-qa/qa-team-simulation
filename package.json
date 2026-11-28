@@ -1,0 +1,22 @@
+{
+  "name": "qa-team-simulation",
+  "version": "1.0.0",
+  "description": "A simulated QA team workflow end to end: requirements, test plan, test cases, bug reports, automation and API tests with traceability, against a sample Task API with seeded defects.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:fixed": "cross-env FIXED=1 vitest run",
+    "trace": "tsx automation/traceability.ts"
+  },
+  "keywords": ["qa", "test-plan", "test-cases", "bug-reports", "api-testing", "traceability", "vitest"],
+  "author": "Darrius Jones (https://github.com/Djones-qa)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "22.7.4",
+    "cross-env": "7.0.3",
+    "tsx": "4.19.1",
+    "typescript": "5.6.2",
+    "vitest": "2.1.2"
+  }
+}
